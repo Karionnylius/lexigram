@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexigram · a cozy word puzzle</title>
+<meta name="description" content="Lexigram: a cozy word puzzle, every day. Free on Google Play.">
+<meta property="og:title" content="Lexigram · a cozy word puzzle">
+<meta property="og:description" content="A new word to guess every day. Free on Google Play.">
+<meta property="og:image" content="lexigram-icon.png">
+<meta name="theme-color" content="#2a8c82">
+<link rel="icon" href="lexigram-icon.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+         background: #10121c; color: #f5efe0; text-align: center;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 360px; }
+  img { width: 112px; height: 112px; border-radius: 28px; display: block; margin: 0 auto 18px; }
+  h1 { margin: 0 0 6px; font-size: 30px; }
+  p { margin: 0 0 22px; color: #ffdd98; }
+  a.btn { display: inline-block; padding: 14px 24px; border-radius: 999px; background: #f2b84b;
+          color: #1e2a44; font-weight: 700; text-decoration: none; }
+  small { display: block; margin-top: 16px; color: #9c99a8; }
+</style>
+</head>
+<body>
+<main>
+  <img src="lexigram-icon.png" alt="Lexigram icon">
+  <h1>Lexigram</h1>
+  <p>a cozy word puzzle, every day</p>
+  <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.nylius.lexigram&amp;utm_source=instagram&amp;utm_campaign=bio">Get it free on Google Play</a>
+  <small>Opening Google Play…</small>
+</main>
+<script>
+(function () {
+  // ?src=youtube&c=channel lets other links reuse this page with their own tracking tags
+  var pkg = "com.nylius.lexigram";
+  var q = new URLSearchParams(location.search);
+  var clean = function (v, d) { return ((v || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 32)) || d; };
+  var src = clean(q.get("src"), "instagram"), camp = clean(q.get("c"), "bio");
+  var web = "https://play.google.com/store/apps/details?id=" + pkg + "&utm_source=" + src + "&utm_campaign=" + camp;
+  document.getElementById("go").href = web;
+  if (/android/i.test(navigator.userAgent)) {
+    // Straight into the Play Store app: in-app browsers (Instagram's) otherwise show the web page
+    var ref = encodeURIComponent("utm_source=" + src + "&utm_campaign=" + camp);
+    location.href = "intent://details?id=" + pkg + "&referrer=" + ref +
+      "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+    setTimeout(function () { location.href = web; }, 2500);
+  } else {
+    location.replace(web);
+  }
+})();
+</script>
+</body>
+</html>
